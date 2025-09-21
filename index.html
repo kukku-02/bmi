@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI Calculator</title>
+    <!-- bootstrap -->
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+     <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+    
+    <div class="row">
+        <!-- <div class="card transparent-card rounded-4 text-center" style="width: 300px; height: 50px; margin-left: 40%; margin-top: 8%;">
+        <h4>BMI CALCULATOR</h4>
+    </div> -->
+
+    <div class="nav" style="font-family:Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;">
+        <img src="https://cdn-icons-png.flaticon.com/512/3373/3373123.png" alt="">
+        <h3 class="ps-2">BMI CALCULATOR</h3>
+    </div>
+        <div class="col-6">
+            
+            <div class="card transparent-card p-4 rounded-4" style="max-width:400px; margin:auto; margin-top:15%; margin-left:43%; height:330px;">
+                <h2 class=" text-center fw-bold ">YOUR DATA</h2>
+                <br>
+            <div class="mb-3"><input type="text" class="form-control rounded-pill shadow-sm" id="age" placeholder="Age"></div>
+            <div class="mb-3 "> <input class="form-control rounded-pill shadow-sm" id="hei" type="text" placeholder="Height in cm"></div>
+           <div class="mb-3"><input class="form-control rounded-pill shadow-sm" id="wei" type="text" placeholder="Weight in kg"> </div>
+            
+            </div>
+        </div>
+        <div class="col-6">
+            <div class="card transparent-card p-4 rounded-4" style="max-width: 400px; margin: auto;margin-top: 15%;height: 330px;margin-right: 43%;">
+                 <h2 class="text-center fw-bolder">RESULT</h2>
+                 <br>
+                 <div style="margin-left: 28%;">
+                 <div class="bmi-circle"  id="bmiCircle">
+                    <span id="bmivalue" style="font-size: medium;">BMI</span>
+                 </div>
+                 </div>
+                
+                 <div id="bmista" class="fw-bold text-center m-2 ">Status</div>
+
+
+
+            </div>
+            
+
+
+        </div>
+       
+    </div>
+
+    <div class="text-center mt-5">
+         <div style="text-align: center;"><button onclick="caiculatebmi()" type="button" class="btn btn-primary w-25">Calculate BMI</button></div>
+        
+    </div>
+
+    <!-- <script>
+        function caiculatebmi(){
+            let height=document.getElementById("hei").value;
+            let weight=document.getElementById("wei").value;
+            let bmivalue=document.getElementById("bmivalue")
+            let bmistatus=document.getElementById("bmista")
+
+            if(heigh>0 && weight>0){
+                let h=height/100;
+                let bmi=(weight/(h*h)).toFixed(1)
+
+                bmivalue.innerHTML=bmi;
+                if(bmi<18.5){
+                    bmistatus.style.color="orange"
+                }
+                else if(bmi>=18.5 && bmi<=24.9){
+                    bmistatus.innerHTML="Healthy"
+                    bmistatus.style.color="green"
+
+                }
+                else if(bmi>=25&& bmi<=29.9){
+                    bmistatus.innerHTML="Overweight"
+                    bmistatus.style.color="red"
+                }
+                else{
+                    bmistatus.innerHTML="obese"
+                    bmistatus.style.color="darkred"
+                }
+            }
+        }
+    </script> -->
+
+
+    
+    <script>
+    // function caiculatebmi(){
+    //     let height = document.getElementById("hei").value;
+    //     let weight = document.getElementById("wei").value;
+    //     let bmivalue = document.getElementById("bmivalue");
+    //     let bmistatus = document.getElementById("bmista");
+
+        // if(height > 0 && weight > 0){
+        //     let h = height / 100;
+        //     let bmi = (weight / (h * h)).toFixed(1);
+
+        //     bmivalue.innerHTML = bmi;
+
+        //     if(bmi < 18.5){
+        //         bmistatus.innerHTML = "Underweight";
+        //         bmistatus.style.color = "orange";
+        //     }
+        //     else if(bmi >= 18.5 && bmi <= 24.9){
+        //         bmistatus.innerHTML = "Healthy";
+        //         bmistatus.style.color = "green";
+        //     }
+        //     else if(bmi >= 25 && bmi <= 29.9){
+        //         bmistatus.innerHTML = "Overweight";
+        //         bmistatus.style.color = "red";
+        //     }
+        //     else{
+        //         bmistatus.innerHTML = "Obese";
+        //         bmistatus.style.color = "darkred";
+        //     }
+        // } else {
+        //     bmivalue.innerHTML = "--";
+        //     bmistatus.innerHTML = "Please enter valid values";
+        //     bmistatus.style.color = "gray";
+        // }
+
+
+
+    //     circle.className = "bmi-circle"; 
+
+    // if(height > 0 && weight > 0){
+    //     let h = height / 100;
+    //     let bmi = (weight / (h * h)).toFixed(1);
+
+    //     bmivalue.innerHTML = bmi;
+
+    //     if(bmi < 18.5){
+    //         bmistatus.innerHTML = "Underweight";
+    //         circle.classList.add("underweight");
+    //     }
+    //     else if(bmi >= 18.5 && bmi <= 24.9){
+    //         bmistatus.innerHTML = "Healthy";
+    //         circle.classList.add("healthy");
+    //     }
+    //     else if(bmi >= 25 && bmi <= 29.9){
+    //         bmistatus.innerHTML = "Overweight";
+    //         circle.classList.add("overweight");
+    //     }
+    //     else{
+    //         bmistatus.innerHTML = "Obese";
+    //         circle.classList.add("obese");
+    //     }
+    // } else {
+    //     bmivalue.innerHTML = "--";
+    //     bmistatus.innerHTML = "Please enter valid values";
+    // }
+// }
+    
+
+    function caiculatebmi(){
+    let height = document.getElementById("hei").value;
+    let weight = document.getElementById("wei").value;
+    let bmivalue = document.getElementById("bmivalue");
+    let bmistatus = document.getElementById("bmista");
+    let circle = document.getElementById("bmiCircle");
+
+    // Reset to base style first
+    circle.className = "bmi-circle"; 
+
+    if(height > 0 && weight > 0){
+        let h = height / 100;
+        let bmi = (weight / (h * h)).toFixed(1);
+
+        bmivalue.innerHTML = bmi;
+
+        if(bmi < 18.5){
+            bmistatus.innerHTML = "Underweight";
+            circle.classList.add("underweight");
+        }
+        else if(bmi >= 18.5 && bmi <= 24.9){
+            bmistatus.innerHTML = "Healthy";
+            circle.classList.add("healthy");
+        }
+        else if(bmi >= 25 && bmi <= 29.9){
+            bmistatus.innerHTML = "Overweight";
+            circle.classList.add("overweight");
+        }
+        else{
+            bmistatus.innerHTML = "Obese";
+            circle.classList.add("obese");
+        }
+    } else {
+        bmivalue.innerHTML = "--";
+        bmistatus.innerHTML = "Enter valid values";
+    }
+}
+</script>
+
+  </body>   
+</html>
